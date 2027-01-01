@@ -144,7 +144,7 @@ def main():
                 artifact_path="model"
             )
 
-         mlflow.sklearn.log_model(
+           mlflow.sklearn.log_model(
               sk_model=model,
               name=f"{model_name}-model",
               skops_trusted_types=["sklearn.tree._tree.Tree"]
