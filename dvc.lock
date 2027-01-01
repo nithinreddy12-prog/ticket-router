@@ -11,6 +11,11 @@ stages:
       hash: md5
       md5: 346b0750943dbf5848d0599ce20948f8
       size: 1387
+    params:
+      params.yaml:
+        preprocess:
+          test_size: 0.2
+          random_state: 42
     outs:
     - path: data/processed/test.csv
       hash: md5
@@ -33,9 +38,35 @@ stages:
       size: 86184
     - path: src/train.py
       hash: md5
-      md5: eba6c73e99081a015b25950eb2d92b03
-      size: 2664
+      md5: 271a9b2def318c259bc80bfe7a48b66a
+      size: 5121
+    params:
+      params.yaml:
+        train:
+          max_features: 5000
+          ngram_min: 1
+          ngram_max: 2
+          logistic_regression:
+            C: 1.0
+            max_iter: 1000
+          random_forest:
+            n_estimators: 200
+            max_depth: 20
+            min_samples_split: 2
+            random_state: 42
     outs:
+    - path: metrics/model_comparison.json
+      hash: md5
+      md5: 33a851cb01db684d3f3b705720dcf585
+      size: 264
+    - path: models/logistic_regression.pkl
+      hash: md5
+      md5: 9a5e9dd185fe99a9eee72d3526d8d37c
+      size: 111452
+    - path: models/random_forest.pkl
+      hash: md5
+      md5: 46096c38266586c4b0bd89ce4cf83c77
+      size: 2100197
     - path: models/ticket_router_model.pkl
       hash: md5
       md5: 9a5e9dd185fe99a9eee72d3526d8d37c
